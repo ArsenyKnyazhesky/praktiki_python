@@ -1,0 +1,94 @@
+{% extends "firstapp/base.html" %}
+{% block title %}Связи таблиц{% endblock title %}
+{% block header %}Связи между таблицами{% endblock header %}
+{% block content %}
+{% if messages %}
+{% for m in messages %}
+<div class="alert {% if m.tags == 'error' %}alert-danger{% else %}alert-success{% endif %} text-start my-2">{{ m }}</div>
+{% endfor %}
+{% endif %}
+
+<div class="container-fluid text-start my-2 border border-3 p-2">
+    <h5>Связь «многие ко многим»: студенты и курсы</h5>
+    <form method="POST" class="d-inline">{% csrf_token %}
+        <button name="action" value="m2m_demo">Выполнить пример из методички</button>
+        <button name="action" value="m2m_remove">Убрать Александра с курса Python</button>
+        <button name="action" value="m2m_clear">Очистить курс Python</button>
+    </form>
+    <div class="row mt-3">
+        <div class="col-md-6">
+            <form method="POST">{% csrf_token %}
+                <input type="hidden" name="action" value="add_course">
+                <h6>Добавить курс</h6>
+                {{ course_form.as_p }}
+                <input type="submit" value="Добавить курс">
+            </form>
+        </div>
+        <div class="col-md-6">
+            <form method="POST">{% csrf_token %}
+                <input type="hidden" name="action" value="add_student">
+                <h6>Добавить студента</h6>
+                {{ student_form.as_p }}
+                <input type="submit" value="Добавить студента">
+            </form>
+        </div>
+    </div>
+    <div class="row mt-3">
+        <div class="col-md-6">
+            <h6>Студенты и их курсы (student.courses)</h6>
+            <table class="table table-striped table-bordered">
+                <thead><tr><th>№</th><th>Студент</th><th>Курсы</th></tr></thead>
+                <tbody>
+                {% for s in students %}
+                <tr><td>{{ s.id }}</td><td>{{ s.name }}</td>
+                    <td>{% for c in s.courses.all %}{{ c.name }}{% if not forloop.last %}, {% endif %}{% empty %}—{% endfor %}</td></tr>
+                {% empty %}<tr><td colspan="3">Студентов пока нет</td></tr>{% endfor %}
+                </tbody>
+            </table>
+        </div>
+        <div class="col-md-6">
+            <h6>Курсы и их студенты (course.student_set)</h6>
+            <table class="table table-striped table-bordered">
+                <thead><tr><th>№</th><th>Курс</th><th>Студенты</th></tr></thead>
+                <tbody>
+                {% for c in courses %}
+                <tr><td>{{ c.id }}</td><td>{{ c.name }}</td>
+                    <td>{% for s in c.student_set.all %}{{ s.name }}{% if not forloop.last %}, {% endif %}{% empty %}—{% endfor %}</td></tr>
+                {% empty %}<tr><td colspan="3">Курсов пока нет</td></tr>{% endfor %}
+                </tbody>
+            </table>
+        </div>
+    </div>
+</div>
+
+<div class="container-fluid text-start my-2 border border-3 p-2">
+    <h5>Связь «один к одному»: пользователь и учётная запись</h5>
+    <form method="POST">{% csrf_token %}
+        <button name="action" value="o2o_demo">Выполнить пример из методички</button>
+        <button name="action" value="o2o_update">Изменить данные</button>
+        <button name="action" value="o2o_delete">Удалить пользователя (CASCADE)</button>
+    </form>
+    <div class="row mt-3">
+        <div class="col-md-6">
+            <h6>Таблица пользователей</h6>
+            <table class="table table-striped table-bordered">
+                <thead><tr><th>№</th><th>Имя</th></tr></thead>
+                <tbody>
+                {% for u in users %}<tr><td>{{ u.id }}</td><td>{{ u.name }}</td></tr>
+                {% empty %}<tr><td colspan="2">Пользователей пока нет</td></tr>{% endfor %}
+                </tbody>
+            </table>
+        </div>
+        <div class="col-md-6">
+            <h6>Таблица учётных записей</h6>
+            <table class="table table-striped table-bordered">
+                <thead><tr><th>Логин</th><th>Пароль</th><th>user_id</th></tr></thead>
+                <tbody>
+                {% for a in accounts %}<tr><td>{{ a.login }}</td><td>{{ a.password }}</td><td>{{ a.user_id }}</td></tr>
+                {% empty %}<tr><td colspan="3">Учётных записей пока нет</td></tr>{% endfor %}
+                </tbody>
+            </table>
+        </div>
+    </div>
+</div>
+{% endblock content %}

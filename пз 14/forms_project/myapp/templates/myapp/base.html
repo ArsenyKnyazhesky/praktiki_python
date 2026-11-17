@@ -1,0 +1,28 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <title>{% block title %}Изучаем формы Django{% endblock %}</title>
+    <style>
+        body { font-family: Segoe UI, Arial, sans-serif; margin: 0; }
+        nav { background: #ccc; text-align: center; padding: 6px; }
+        nav a { margin: 0 8px; }
+        main { max-width: 700px; margin: 20px auto; padding: 0 15px; }
+        h1 { text-align: center; }
+        form { border: 1px solid #ddd; padding: 15px; }
+        .errorlist { color: #b00; }
+        .helptext { display: block; color: #555; }
+        footer { background: #222; color: #fff; text-align: center; padding: 8px; margin-top: 30px; }
+    </style>
+</head>
+<body>
+<nav>
+    <a href="{% url 'index' %}">Главная страница</a>
+    <a href="{% url 'my_form' 'filefield' %}">Форма</a>
+    <a href="#">О компании</a>
+    <a href="#">Контакты</a>
+</nav>
+<main>{% block content %}{% endblock %}</main>
+<footer>Это подвал (footer) страниц сайта</footer>
+</body>
+</html>

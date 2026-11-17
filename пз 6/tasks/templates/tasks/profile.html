@@ -1,0 +1,10 @@
+{% extends 'tasks/base.html' %}
+{% block content %}
+<h2>Профиль: {{ user.username }}</h2>
+<table>
+ <tr><th>Всего задач</th><td>{{ stats.total }}</td></tr>
+ <tr><th>Новые</th><td>{{ stats.new }}</td></tr>
+ <tr><th>В работе</th><td>{{ stats.work }}</td></tr>
+ <tr><th>Выполнены</th><td>{{ stats.done }}</td></tr>
+</table>
+{% endblock %}

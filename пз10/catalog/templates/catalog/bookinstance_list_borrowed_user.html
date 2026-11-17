@@ -1,0 +1,17 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <title>Мои книги</title>
+</head>
+<body>
+    <h1>Взятые книги</h1>
+    <ul>
+        {% for bookinst in bookinstance_list %}
+            <li>{{ bookinst.id }} (вернуть до: {{ bookinst.due_back }})</li>
+        {% empty %}
+            <li>Нет книг</li>
+        {% endfor %}
+    </ul>
+</body>
+</html>

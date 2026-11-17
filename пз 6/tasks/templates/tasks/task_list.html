@@ -1,0 +1,21 @@
+{% extends 'tasks/base.html' %}
+{% block content %}
+<h2>Мои задачи</h2>
+<p>
+ <a href="{% url 'task_list' %}">Все</a>
+ {% for key, name in statuses %} | <a href="?status={{ key }}">{{ name }}</a>{% endfor %}
+</p>
+<a class="btn" href="{% url 'task_create' %}">+ Новая задача</a>
+<table>
+ <tr><th>Название</th><th>Категория</th><th>Статус</th><th>Срок</th></tr>
+ {% for t in tasks %}
+ <tr>
+  <td><a href="{% url 'task_detail' t.pk %}">{{ t.title }}</a></td>
+  <td>{{ t.category|default:"—" }}</td>
+  <td>{{ t.get_status_display }}</td>
+  <td>{{ t.deadline|default:"—" }}</td>
+ </tr>
+ {% empty %}<tr><td colspan="4">Задач нет</td></tr>
+ {% endfor %}
+</table>
+{% endblock %}

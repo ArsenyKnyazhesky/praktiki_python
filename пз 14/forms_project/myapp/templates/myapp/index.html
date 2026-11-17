@@ -1,0 +1,10 @@
+{% extends "myapp/base.html" %}
+{% block content %}
+<h1>Изучаем формы Django</h1>
+<p>Выберите поле для проверки:</p>
+<ul>
+    {% for slug, title in items %}
+    <li><a href="{% url 'my_form' slug %}">{{ title }}</a></li>
+    {% endfor %}
+</ul>
+{% endblock %}

@@ -1,0 +1,10 @@
+{% extends 'tasks/base.html' %}
+{% block content %}
+<h1>Менеджер задач</h1>
+<p>Простое приложение для учёта личных задач: категории, статусы, сроки.</p>
+{% if not user.is_authenticated %}
+<a class="btn" href="{% url 'register' %}">Начать</a>
+{% else %}
+<a class="btn" href="{% url 'task_list' %}">К моим задачам</a>
+{% endif %}
+{% endblock %}

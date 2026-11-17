@@ -1,0 +1,10 @@
+{% extends 'tasks/base.html' %}
+{% block content %}
+<h2>{{ task.title }}</h2>
+<p><b>Категория:</b> {{ task.category|default:"—" }}</p>
+<p><b>Статус:</b> {{ task.get_status_display }}</p>
+<p><b>Срок:</b> {{ task.deadline|default:"—" }}</p>
+<p><b>Описание:</b> {{ task.description|default:"—" }}</p>
+<a class="btn" href="{% url 'task_edit' task.pk %}">Изменить</a>
+<a class="btn red" href="{% url 'task_delete' task.pk %}">Удалить</a>
+{% endblock %}

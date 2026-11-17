@@ -1,0 +1,13 @@
+{% extends "firstapp/base.html" %}
+{% block title %}Результат{% endblock title %}
+{% block content %}
+<div class="container-fluid text-start my-2 border border-3">
+    <h5>{{ title }}: данные получены</h5>
+    <ul>
+        {% for label, value in items %}
+        <li>{{ label }}: {{ value }}</li>
+        {% endfor %}
+    </ul>
+    <a href="javascript:history.back()">Назад к форме</a>
+</div>
+{% endblock content %}

@@ -1,0 +1,7 @@
+{% extends "firstapp/base.html" %}
+{% block title %}Главная страница{% endblock title %}
+{% block header %}{{ my_text }}{% endblock header %}
+{% block content %}
+<p class="text-center">Практическое занятие: встроенные классы для создания сложных полей.</p>
+<p class="text-center"><a href="{% url 'my_form_list' %}">Перейти к примерам форм</a></p>
+{% endblock content %}

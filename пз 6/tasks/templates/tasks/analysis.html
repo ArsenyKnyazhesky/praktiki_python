@@ -1,0 +1,17 @@
+{% extends 'tasks/base.html' %}
+{% block content %}
+<h2>Анализ аналогов</h2>
+<table>
+ <tr><th>Продукт</th><th>Достоинство</th><th>Недостаток</th></tr>
+ <tr><td>Trello</td><td>Канбан-доски</td><td>Слабая аналитика</td></tr>
+ <tr><td>Asana</td><td>Гибкие представления</td><td>Сложный интерфейс</td></tr>
+ <tr><td>Jira</td><td>Мощная настройка</td><td>Высокий порог входа</td></tr>
+ <tr><td>Todoist</td><td>Быстрый ввод</td><td>Платные функции</td></tr>
+ <tr><td>Notion</td><td>Универсальность</td><td>Медленная работа</td></tr>
+ <tr><td>Microsoft To Do</td><td>Простота</td><td>Нет командной работы</td></tr>
+ <tr><td>Google Tasks</td><td>Интеграция с Google</td><td>Минимум функций</td></tr>
+ <tr><td>ClickUp</td><td>Много функций</td><td>Перегруженность</td></tr>
+ <tr><td>Monday.com</td><td>Автоматизация</td><td>Дорого</td></tr>
+ <tr><td>Evernote</td><td>Заметки</td><td>Слабые задачи</td></tr>
+</table>
+{% endblock %}python manage.py makemigrations tasks

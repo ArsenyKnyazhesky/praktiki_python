@@ -1,0 +1,35 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<title>Менеджер задач</title>
+<style>
+ body{font-family:Arial,sans-serif;margin:0;background:#f4f6f9}
+ nav{background:#2b3a55;padding:12px 24px;display:flex;gap:16px;align-items:center}
+ nav a,nav button{color:#fff;text-decoration:none;background:none;border:0;font-size:15px;cursor:pointer}
+ main{max-width:850px;margin:24px auto;background:#fff;padding:24px;border-radius:8px}
+ table{width:100%;border-collapse:collapse;margin:12px 0}
+ td,th{border:1px solid #ccc;padding:6px;text-align:left}
+ .btn{background:#3b6fd4;color:#fff;padding:6px 14px;border:0;border-radius:4px;text-decoration:none;cursor:pointer}
+ .red{background:#c0392b}
+ input,select,textarea{padding:6px;margin:4px 0;width:300px}
+ ul.errorlist{color:red}
+</style>
+</head>
+<body>
+<nav>
+ <a href="{% url 'home' %}"><b>TaskManager</b></a>
+ <a href="{% url 'analysis' %}">Анализ</a>
+ {% if user.is_authenticated %}
+  <a href="{% url 'task_list' %}">Задачи</a>
+  <a href="{% url 'category_list' %}">Категории</a>
+  <a href="{% url 'profile' %}">Профиль</a>
+  <form method="post" action="{% url 'logout' %}" style="margin-left:auto">{% csrf_token %}<button>Выйти ({{ user.username }})</button></form>
+ {% else %}
+  <a href="{% url 'login' %}" style="margin-left:auto">Вход</a>
+  <a href="{% url 'register' %}">Регистрация</a>
+ {% endif %}
+</nav>
+<main>{% block content %}{% endblock %}</main>
+</body>
+</html>

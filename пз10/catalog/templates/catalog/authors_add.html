@@ -1,0 +1,29 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <title>Добавление авторов</title>
+</head>
+<body>
+    <h1>Список авторов</h1>
+    <ul>
+        {% for aut in author %}
+            <li>
+                {{ aut.first_name }} {{ aut.last_name }}
+                (<a href="/catalog/edit1/{{ aut.id }}/">Редактировать</a> |
+                 <a href="/catalog/delete/{{ aut.id }}/" style="color:red;">Удалить</a>)
+            </li>
+        {% endfor %}
+    </ul>
+
+    <h2>Добавить нового автора</h2>
+    <form action="/catalog/create/" method="post">
+        {% csrf_token %}
+        <p>Имя: <input type="text" name="first_name" required></p>
+        <p>Фамилия: <input type="text" name="last_name" required></p>
+        <p>Дата рождения: <input type="date" name="date_of_birth"></p>
+        <p>Дата смерти: <input type="date" name="date_of_death"></p>
+        <input type="submit" value="Сохранить">
+    </form>
+</body>
+</html>

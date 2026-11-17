@@ -1,0 +1,12 @@
+{% extends 'tasks/base.html' %}
+{% block content %}
+<h2>Категории</h2>
+<form method="post">{% csrf_token %}{{ form.as_p }}<button class="btn">Добавить</button></form>
+<table>
+ {% for c in cats %}
+ <tr><td>{{ c.name }}</td>
+ <td><form method="post" action="{% url 'category_delete' c.pk %}">{% csrf_token %}<button class="btn red">Удалить</button></form></td></tr>
+ {% empty %}<tr><td>Категорий нет</td></tr>
+ {% endfor %}
+</table>
+{% endblock %}

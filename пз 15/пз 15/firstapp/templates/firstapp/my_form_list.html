@@ -1,0 +1,12 @@
+{% extends "firstapp/base.html" %}
+{% block title %}Формы{% endblock title %}
+{% block content %}
+{% for group, items in groups.items %}
+<h5 class="mt-3">{{ group }}</h5>
+<ul>
+    {% for slug, title in items %}
+    <li><a href="{% url 'my_form' slug %}">{{ title }}</a></li>
+    {% endfor %}
+</ul>
+{% endfor %}
+{% endblock content %}

@@ -1,0 +1,19 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <title>Редактирование автора</title>
+</head>
+<body>
+    <h1>Редактировать автора</h1>
+    <form method="post">
+        {% csrf_token %}
+        <p>Имя: <input type="text" name="first_name" value="{{ author.first_name }}" required></p>
+        <p>Фамилия: <input type="text" name="last_name" value="{{ author.last_name }}" required></p>
+        <p>Дата рождения: <input type="date" name="date_of_birth" value="{{ author.date_of_birth|date:'Y-m-d' }}"></p>
+        <p>Дата смерти: <input type="date" name="date_of_death" value="{{ author.date_of_death|date:'Y-m-d' }}"></p>
+        <input type="submit" value="Сохранить изменения">
+    </form>
+    <p><a href="/catalog/authors_add/">Назад к списку авторов</a></p>
+</body>
+</html>
